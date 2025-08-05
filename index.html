@@ -14,6 +14,7 @@
       height: 100%;
       font-family: sans-serif;
       overflow: hidden;
+      font-size: 18px; /* 기본 글자 크기 증가 */
     }
     .section {
       position: absolute;
@@ -40,33 +41,127 @@
       opacity: 1;
       pointer-events: auto;
     }
+    /* 헤더와 본문 크기 조정 */
+    .section h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .section p {
+      font-size: 1.25rem;
+    }
+    /* 모든 링크 스타일 */
     a {
-      color: #007BFF;
+      color: #007BFF;          /* 파란색 링크 */
       cursor: pointer;
       text-decoration: underline;
       margin-top: 20px;
-      font-size: 1rem;
+      font-size: 1.25rem;       /* 링크 글자 크기 증가 */
+    }
+    /* 팝업 오버레이 스타일 */
+    .popup {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+    }
+    .popup.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .popup-content {
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 8px;
+      position: relative;
+      max-width: 90%;
+      width: 400px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    .popup-content p {
+      font-size: 1.2rem;
+      margin: 0.5rem 0;
+    }
+    /* 팝업 닫기 버튼 */
+    .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      border: none;
+      background: none;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    /* 품목번호 목록 초기 숨김 */
+    #itemNumList {
+      display: none;
+      margin-top: 1rem;
+      font-size: 1.1rem;
+    }
+    #itemNumList li {
+      margin: 0.3rem 0;
     }
   </style>
 </head>
 <body>
+  <!-- 입구 화면 -->
   <div id="home" class="section">
     <h1>크레이즈 테무</h1>
     <a id="viewLink">물건을 보다</a>
   </div>
+
+  <!-- 물건을 보는 화면 -->
   <div id="product" class="section">
     <h1>물건을 보는 화면</h1>
     <p>여기에 상품 목록이 나타납니다.</p>
+    <!-- 새로운 품목 추가 -->
+    <a id="badgeLink">헤들리스 뱃지 [역할]</a>
+    <!-- 뒤로 가기 -->
     <a id="backLink">뒤로 가기</a>
   </div>
+
+  <!-- 팝업 오버레이 -->
+  <div id="popup" class="popup">
+    <div class="popup-content">
+      <button id="closePopup" class="close-btn">나가기</button>
+      <p><strong>설명:</strong> 테스트용 역할. 당신이 훌륭한 크레이저라는 것이 0.3%정도 강조됨.</p>
+      <p><strong>가격:</strong> 10크부터 시작</p>
+      <p><strong>품목 갯수:</strong> 3개</p>
+      <!-- 품목번호 확인 링크 -->
+      <a id="itemNumLink">품목번호 확인</a>
+      <!-- 품목번호 목록 -->
+      <ul id="itemNumList">
+        <li>1번: 01-01</li>
+        <li>2번: 01-02</li>
+        <li>3번: 01-03</li>
+        <li style="list-style:none; margin-top:0.5rem;">구매문의는 @royman51</li>
+      </ul>
+    </div>
+  </div>
+
   <script>
+    // 섹션 및 링크 요소 선택
     const viewLink = document.getElementById('viewLink');
     const backLink = document.getElementById('backLink');
     const homeSection = document.getElementById('home');
     const productSection = document.getElementById('product');
 
+    // 새 품목 링크 및 팝업 관련 요소 선택
+    const badgeLink = document.getElementById('badgeLink');
+    const popup = document.getElementById('popup');
+    const closePopup = document.getElementById('closePopup');
+    const itemNumLink = document.getElementById('itemNumLink');
+    const itemNumList = document.getElementById('itemNumList');
+
+    // 입구에서 상품 화면으로 넘어가기
     viewLink.addEventListener('click', function() {
-      // 홈 섹션 페이드 아웃
       homeSection.style.opacity = '0';
       setTimeout(function() {
         homeSection.style.display = 'none';
@@ -74,13 +169,34 @@
       }, 500);
     });
 
+    // 상품 화면에서 다시 입구로
     backLink.addEventListener('click', function() {
-      // 상품 섹션 숨기고 홈 섹션 다시 보이기
       productSection.classList.remove('visible');
       homeSection.style.display = 'flex';
       setTimeout(function() {
         homeSection.style.opacity = '1';
       }, 10);
+    });
+
+    // 새 품목 클릭 시 팝업 나타내기
+    badgeLink.addEventListener('click', function() {
+      popup.classList.add('visible');
+    });
+
+    // 팝업 닫기
+    closePopup.addEventListener('click', function() {
+      popup.classList.remove('visible');
+      // 팝업 닫을 때 품목번호 목록도 숨김 처리
+      itemNumList.style.display = 'none';
+    });
+
+    // 품목번호 확인 클릭 시 목록 토글
+    itemNumLink.addEventListener('click', function() {
+      if (itemNumList.style.display === 'none') {
+        itemNumList.style.display = 'block';
+      } else {
+        itemNumList.style.display = 'none';
+      }
     });
   </script>
 </body>
